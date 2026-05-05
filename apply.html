@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Apply Now | Wisdom Class - Teacher Application</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0f7fa 0%, #e9f0f3 100%);
+      color: #1a2c3e;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Navigation */
+    .navbar {
+      background-color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.8rem 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo-img {
+      height: 60px;
+      width: auto;
+      max-height: 60px;
+      transition: transform 0.2s ease;
+    }
+    .logo-img:hover {
+      transform: scale(1.02);
+    }
+
+       
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+      margin: 0 auto;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2c3e4e;
+      transition: 0.2s ease;
+      font-size: 1rem;
+      padding: 0.5rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #1f6e8c;
+      border-bottom-color: #ff9f4a;
+    }
+
+
+    .back-home {
+      background: linear-gradient(135deg, #1f6e8c, #0e556e);
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+    .back-home:hover {
+      background: linear-gradient(135deg, #0e556e, #0a4459);
+      transform: translateY(-2px);
+    }
+
+    /* Main Form Container */
+    .form-container {
+      max-width: 900px;
+      margin: 3rem auto;
+      padding: 0 24px;
+    }
+
+    .form-card {
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .form-header {
+      background: linear-gradient(135deg, #1f6e8c, #0e556e);
+      padding: 2rem;
+      text-align: center;
+      color: white;
+    }
+
+    .form-header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .form-header p {
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+
+    .form-body {
+      padding: 2.5rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1f6e8c;
+      margin: 1.5rem 0 1rem 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #ff9f4a;
+      display: inline-block;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #2c4b5f;
+      font-size: 0.9rem;
+    }
+
+    .form-group label .required {
+      color: #e74c3c;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 1rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      background: #fefefe;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #1f6e8c;
+      box-shadow: 0 0 0 3px rgba(31, 110, 140, 0.1);
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+
+    .checkbox-group input {
+      width: auto;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      margin: 0;
+      cursor: pointer;
+      font-weight: normal;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #1f6e8c, #0e556e);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s;
+      margin-top: 1.5rem;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(31, 110, 140, 0.3);
+    }
+
+    .form-feedback {
+      text-align: center;
+      margin-top: 1rem;
+      padding: 0.8rem;
+      border-radius: 1rem;
+      font-weight: 500;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: #6c8a9c;
+    }
+
+    footer {
+      background: #0b2a36;
+      color: #cbdde6;
+      padding: 2rem 0;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .form-body {
+        padding: 1.5rem;
+      }
+      .form-header h1 {
+        font-size: 1.5rem;
+      }
+      .form-row {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <a href="index.html">
+        <img src="Wisdom_logo.png" alt="Wisdom Class Logo" class="logo-img" onerror="this.onerror=null; this.src='https://placehold.co/250x70?text=WISDOM+CLASS&bg=1f6e8c&white';">
+      </a>
+    </div>
+     <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#study">Study</a></li>
+      <li><a href="index.html#career">Career</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <a href="index.html" class="back-home">← Back to Home</a>
+  </div>
+</nav>
+
+<div class="form-container">
+  <div class="form-card">
+    <div class="form-header">
+      <h1>📝 Apply to Teach at Wisdom Class</h1>
+      <p>Share your experience and continue shaping young minds</p>
+    </div>
+    
+    <div class="form-body">
+      <form id="teacherApplicationForm" action="#" method="post">
+        <!-- Personal Information -->
+        <h3 class="section-title">Personal Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name <span class="required">*</span></label>
+            <input type="text" id="fullName" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" id="dob">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address <span class="required">*</span></label>
+            <input type="email" id="email" placeholder="teacher@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number <span class="required">*</span></label>
+            <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>City / Location</label>
+            <input type="text" id="city" placeholder="e.g., Bengaluru, Mumbai">
+          </div>
+          <div class="form-group">
+            <label>Preferred Language for Teaching</label>
+            <select id="language">
+              <option value="">Select Language</option>
+              <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Both">Both English & Hindi</option>
+              <option value="Other Regional">Other Regional Language</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Professional Details -->
+        <h3 class="section-title">Professional Details</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Highest Qualification <span class="required">*</span></label>
+            <select id="qualification" required>
+              <option value="">Select Qualification</option>
+              <option value="B.Ed">B.Ed</option>
+              <option value="M.Ed">M.Ed</option>
+              <option value="MA Education">MA Education</option>
+              <option value="PhD">PhD in Education</option>
+              <option value="Diploma">Diploma in Teaching</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Total Teaching Experience (Years) <span class="required">*</span></label>
+            <input type="number" id="experience" placeholder="e.g., 25" min="0" max="60" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Subjects You Can Teach <span class="required">*</span></label>
+            <input type="text" id="subjects" placeholder="e.g., Mathematics, Science, English, History" required>
+          </div>
+          <div class="form-group">
+            <label>Preferred Classes to Teach</label>
+            <select id="classes">
+              <option value="">Select preferred level</option>
+              <option value="Primary (1-5)">Primary (1-5)</option>
+              <option value="Middle (6-8)">Middle (6-8)</option>
+              <option value="High School (9-10)">High School (9-10)</option>
+              <option value="Senior Secondary (11-12)">Senior Secondary (11-12)</option>
+              <option value="All Levels">All Levels</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Last School / Institution Worked</label>
+            <input type="text" id="lastSchool" placeholder="School/College name">
+          </div>
+          <div class="form-group">
+            <label>Retirement Year (if retired)</label>
+            <input type="text" id="retirementYear" placeholder="e.g., 2020">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Current Employment Status</label>
+            <select id="employmentStatus">
+              <option value="">Select status</option>
+              <option value="Retired">Retired</option>
+              <option value="Semi-retired">Semi-retired / Part-time available</option>
+              <option value="Actively teaching">Actively teaching (looking for additional opportunities)</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Availability (Hours per week)</label>
+            <select id="availability">
+              <option value="">Select availability</option>
+              <option value="5-10 hours">5-10 hours/week</option>
+              <option value="10-15 hours">10-15 hours/week</option>
+              <option value="15-20 hours">15-20 hours/week</option>
+              <option value="20+ hours">20+ hours/week</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Teaching Philosophy -->
+        <h3 class="section-title">Your Teaching Philosophy</h3>
+        <div class="form-group full-width">
+          <label>Brief Bio / Why do you want to join Wisdom Class? <span class="required">*</span></label>
+          <textarea id="bio" rows="4" placeholder="Tell us about your teaching journey, your approach to education, and why you'd like to continue teaching through Wisdom Class..." required></textarea>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Awards / Recognitions (Optional)</label>
+          <textarea id="awards" rows="2" placeholder="Any awards, honors, or special achievements in your teaching career"></textarea>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Any Additional Information</label>
+          <textarea id="additionalInfo" rows="2" placeholder="Anything else you'd like us to know?"></textarea>
+        </div>
+
+        <!-- Upload Section -->
+        <h3 class="section-title">Documents (Optional)</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Upload Resume/CV</label>
+            <input type="file" id="resume" accept=".pdf,.doc,.docx">
+            <small style="color: #6c8a9c; display: block; margin-top: 0.3rem;">PDF or DOC file (max 5MB)</small>
+          </div>
+          <div class="form-group">
+            <label>Upload Teaching Certificates (if any)</label>
+            <input type="file" id="certificate" accept=".pdf,.jpg,.png">
+          </div>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="checkbox-group">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">I confirm that the information provided is accurate to the best of my knowledge. <span class="required">*</span></label>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="contactConsent">
+          <label for="contactConsent">I agree to be contacted by Wisdom Class regarding my application and future opportunities.</label>
+        </div>
+
+        <button type="submit" class="submit-btn">✨ Submit Application ✨</button>
+        <div id="formFeedback" class="form-feedback"></div>
+        <div class="footer-note">
+          <p>We respect your privacy. Your information will only be used for application review.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
+    <p>© 2025 Wisdom Class — Learn from Experience, not just Books. All rights reserved.</p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem;">📍 Bengaluru | Mumbai | Delhi | Chennai</p>
+  </div>
+</footer>
+
+<script>
+  // Teacher Application Form Handler
+  const form = document.getElementById('teacherApplicationForm');
+  const feedbackDiv = document.getElementById('formFeedback');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Get all required fields
+    const fullName = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const qualification = document.getElementById('qualification').value;
+    const experience = document.getElementById('experience').value.trim();
+    const subjects = document.getElementById('subjects').value.trim();
+    const bio = document.getElementById('bio').value.trim();
+    const terms = document.getElementById('terms').checked;
+
+    // Validation
+    if (!fullName) {
+      showError('Please enter your full name.');
+      return;
+    }
+    if (!email) {
+      showError('Please enter your email address.');
+      return;
+    }
+    if (!email.includes('@') || !email.includes('.')) {
+      showError('Please enter a valid email address.');
+      return;
+    }
+    if (!phone) {
+      showError('Please enter your phone number.');
+      return;
+    }
+    if (phone.length < 10) {
+      showError('Please enter a valid phone number (minimum 10 digits).');
+      return;
+    }
+    if (!qualification) {
+      showError('Please select your highest qualification.');
+      return;
+    }
+    if (!experience) {
+      showError('Please enter your total teaching experience.');
+      return;
+    }
+    if (parseInt(experience) < 0) {
+      showError('Please enter a valid number for experience.');
+      return;
+    }
+    if (!subjects) {
+      showError('Please enter the subjects you can teach.');
+      return;
+    }
+    if (!bio) {
+      showError('Please tell us about your teaching philosophy and why you want to join.');
+      return;
+    }
+    if (!terms) {
+      showError('Please confirm that the information is accurate by checking the box.');
+      return;
+    }
+
+    // Success message
+    feedbackDiv.style.backgroundColor = '#d4edda';
+    feedbackDiv.style.color = '#155724';
+    feedbackDiv.style.border = '1px solid #c3e6cb';
+    feedbackDiv.innerHTML = `✅ <strong>Application Submitted Successfully!</strong><br><br>Thank you ${fullName} for applying to Wisdom Class. Our team will review your application and get back to you within 3-5 business days.<br><br>A confirmation email has been sent to ${email} (demo).`;
+    
+    // Scroll to feedback
+    feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    
+    // Reset form after 2 seconds (optional - comment out if you want to keep data)
+    setTimeout(() => {
+      // Uncomment below if you want to reset after success
+      // form.reset();
+    }, 1000);
+  });
+
+  function showError(message) {
+    feedbackDiv.style.backgroundColor = '#f8d7da';
+    feedbackDiv.style.color = '#721c24';
+    feedbackDiv.style.border = '1px solid #f5c6cb';
+    feedbackDiv.innerHTML = `❌ ${message}`;
+    feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    
+    // Clear error after 4 seconds
+    setTimeout(() => {
+      if (feedbackDiv.innerHTML.includes('❌')) {
+        feedbackDiv.style.backgroundColor = '';
+        feedbackDiv.style.color = '';
+        feedbackDiv.style.border = '';
+        feedbackDiv.innerHTML = '';
+      }
+    }, 4000);
+  }
+
+  // Real-time validation for phone number (only numbers)
+  const phoneInput = document.getElementById('phone');
+  phoneInput.addEventListener('input', function(e) {
+    this.value = this.value.replace(/[^0-9+]/g, '');
+  });
+
+  // Experience validation
+  const expInput = document.getElementById('experience');
+  expInput.addEventListener('input', function(e) {
+    if (this.value < 0) this.value = 0;
+    if (this.value > 60) this.value = 60;
+  });
+</script>
+
+<script>
+// Same storage system - all data goes to same file
+if (!localStorage.getItem('wisdom_class_data')) {
+  const initialData = {
+    submissions: [],
+    lastUpdated: new Date().toISOString()
+  };
+  localStorage.setItem('wisdom_class_data', JSON.stringify(initialData));
+}
+
+function saveFormData(formData) {
+  let allData = JSON.parse(localStorage.getItem('wisdom_class_data'));
+  const newSubmission = {
+    id: Date.now(),
+    timestamp: new Date().toISOString(),
+    ...formData
+  };
+  allData.submissions.push(newSubmission);
+  allData.lastUpdated = new Date().toISOString();
+  localStorage.setItem('wisdom_class_data', JSON.stringify(allData, null, 2));
+  return allData.submissions.length;
+}
+
+function exportAllData() {
+  const allData = localStorage.getItem('wisdom_class_data');
+  if (!allData) return;
+  const blob = new Blob([allData], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `wisdom_class_all_data_${Date.now()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  alert('✅ All data exported!');
+}
+
+// Teacher Application Form Handler
+const teacherForm = document.getElementById('teacherApplicationForm');
+if (teacherForm) {
+  teacherForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = {
+      formType: 'Teacher Application',
+      fullName: document.getElementById('fullName')?.value || '',
+      email: document.getElementById('email')?.value || '',
+      phone: document.getElementById('phone')?.value || '',
+      qualification: document.getElementById('qualification')?.value || '',
+      experience: document.getElementById('experience')?.value || '',
+      subjects: document.getElementById('subjects')?.value || '',
+      lastSchool: document.getElementById('lastSchool')?.value || '',
+      retirementYear: document.getElementById('retirementYear')?.value || '',
+      bio: document.getElementById('bio')?.value || ''
+    };
+    
+    const total = saveFormData(formData);
+    
+    const feedback = document.getElementById('formFeedback');
+    if (feedback) {
+      feedback.style.backgroundColor = '#d4edda';
+      feedback.style.color = '#155724';
+      feedback.innerHTML = `✅ Application saved! Total submissions: ${total}. Click "Export All Data" to download.`;
+      teacherForm.reset();
+      setTimeout(() => {
+        feedback.innerHTML = '';
+        feedback.style.backgroundColor = '';
+      }, 5000);
+    }
+    
+    updateExportButton();
+  });
+}
+
+// Add Export Button
+function addExportButtonToApply() {
+  const feedback = document.getElementById('formFeedback');
+  if (feedback && !document.getElementById('exportAllBtn')) {
+    const exportBtn = document.createElement('button');
+    exportBtn.id = 'exportAllBtn';
+    exportBtn.textContent = '📥 Export All Data (JSON)';
+    exportBtn.style.background = 'linear-gradient(135deg, #1f6e8c, #0e556e)';
+    exportBtn.style.color = 'white';
+    exportBtn.style.padding = '12px 24px';
+    exportBtn.style.border = 'none';
+    exportBtn.style.borderRadius = '8px';
+    exportBtn.style.cursor = 'pointer';
+    exportBtn.style.fontWeight = '600';
+    exportBtn.style.marginTop = '15px';
+    exportBtn.style.width = '100%';
+    exportBtn.onclick = exportAllData;
+    feedback.parentNode.appendChild(exportBtn);
+  }
+}
+
+function updateExportButton() {
+  const allData = JSON.parse(localStorage.getItem('wisdom_class_data'));
+  const exportBtn = document.getElementById('exportAllBtn');
+  if (exportBtn && allData) {
+    exportBtn.textContent = `📥 Export All Data (${allData.submissions.length} submissions)`;
+  }
+}
+
+setTimeout(() => {
+  addExportButtonToApply();
+  updateExportButton();
+}, 100);
+</script>
+
+</body>
+</html>

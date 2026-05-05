@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Wisdom Class | Empowering Teachers & Students</title>
+  <!-- Google Fonts & simple CSS reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefefe;
+      color: #1a2c3e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* navigation */
+    .navbar {
+      background-color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 0.8rem 0;
+      gap: 1rem;
+    }
+
+    .logo-img {
+      height: 75px;
+      width: auto;
+      max-height: 75px;
+      transition: transform 0.2s ease;
+      display: block;
+      object-fit: contain;
+    }
+    .logo-img:hover {
+      transform: scale(1.02);
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+      margin: 0 auto;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2c3e4e;
+      transition: 0.2s ease;
+      font-size: 1rem;
+      padding: 0.5rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #1f6e8c;
+      border-bottom-color: #ff9f4a;
+    }
+
+    .login-btn {
+      background: linear-gradient(135deg, #1f6e8c, #0e556e);
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .login-btn:hover {
+      background: linear-gradient(135deg, #0e556e, #0a4459);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 900px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .nav-links {
+        margin: 0;
+        order: 2;
+      }
+      .login-btn {
+        order: 3;
+        margin-top: 0.5rem;
+      }
+      .logo {
+        order: 1;
+      }
+    }
+    @media (max-width: 550px) {
+      .logo-img {
+        height: 55px;
+      }
+      .nav-links {
+        gap: 1rem;
+      }
+      .nav-links a {
+        font-size: 0.85rem;
+      }
+    }
+
+    /* Image Carousel */
+    .slideshow-container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    }
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: 520px;
+    }
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      background-size: cover;
+      background-position: center;
+    }
+    .slide.active {
+      opacity: 1;
+      z-index: 2;
+    }
+    .slide::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 100%);
+      pointer-events: none;
+    }
+    .slide-caption {
+      position: absolute;
+      bottom: 40px;
+      left: 40px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      z-index: 3;
+      border-left: 4px solid #ff9f4a;
+    }
+    .dots-container {
+      text-align: center;
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+    .dot {
+      height: 12px;
+      width: 12px;
+      background-color: rgba(255,255,255,0.6);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .dot.active-dot {
+      background-color: #ff9f4a;
+      transform: scale(1.3);
+    }
+    @media (max-width: 768px) {
+      .carousel { height: 380px; }
+      .slide-caption { font-size: 0.85rem; bottom: 20px; left: 20px; padding: 8px 18px; }
+    }
+
+    /* sections */
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid #eef2f5;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      color: #0f2c3b;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: #ff9f4a;
+      border-radius: 4px;
+    }
+    .hero {
+      background: linear-gradient(120deg, #f4fafd 0%, #ffffff 100%);
+      border-radius: 2rem;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(145deg, #155f78, #2e9c7e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 2rem auto;
+      color: #2c4b5f;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      background: #1f6e8c;
+      color: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #1f6e8c;
+      color: #1f6e8c;
+    }
+    .btn-outline:hover {
+      background: #1f6e8c;
+      color: white;
+    }
+    .btn:hover {
+      background: #0e556e;
+      transform: translateY(-2px);
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .feature-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e9f0f3;
+      text-align: center;
+    }
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.7rem;
+      color: #1f6e8c;
+    }
+
+    /* Study Cards for Class 8,9,10 */
+    .study-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+    .study-card {
+      background: linear-gradient(135deg, #ffffff, #f8fbfd);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      text-align: center;
+      flex: 1;
+      min-width: 200px;
+      border: 1px solid #e2edf2;
+      transition: all 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+    }
+    .study-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+      border-color: #ff9f4a;
+    }
+    .study-number {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #1f6e8c;
+      margin-bottom: 0.5rem;
+    }
+    .study-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      color: #0f2c3b;
+    }
+    .study-card p {
+      color: #5a7a8c;
+    }
+
+    /* Career Section */
+    .career-intro {
+      background: #eef3f0;
+      border-radius: 1.8rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .job-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid #e2ecf0;
+    }
+    .job-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .job-badge {
+      background: #e1f0f5;
+      padding: 0.25rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .apply-btn {
+      margin-top: 1rem;
+      background: linear-gradient(135deg, #1f6e8c, #0e556e);
+      color: white;
+      padding: 0.7rem 1.8rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    /* About & Contact */
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-text {
+      flex: 2;
+    }
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      background: #ffffff;
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+    }
+    .contact-info {
+      flex: 1;
+      background: #f7fbfd;
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+    }
+    .contact-form {
+      flex: 1.5;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1px solid #cfdfe7;
+      border-radius: 1rem;
+      font-family: inherit;
+    }
+    footer {
+      background: #0b2a36;
+      color: #cbdde6;
+      padding: 2rem 0;
+      text-align: center;
+    }
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .section-title { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo">
+      <a href="index.html">
+        <img src="Wisdom_logo.png" alt="Wisdom Class Logo" class="logo-img" onerror="this.src='https://placehold.co/300x90?text=WISDOM+CLASS&bg=1f6e8c&white';">
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#study" class="nav-link">Study</a></li>
+      <li><a href="#career" class="nav-link">Career</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+   <a href="login.html" class="login-btn" id="loginBtn">🔐 Login / Sign Up</a>
+  </div>
+</nav>
+
+<!-- Image Carousel -->
+<div class="slideshow-container">
+  <div class="carousel" id="heroCarousel">
+    <div class="slide" style="background-image: url('https://give.do/blog/wp-content/uploads/2023/09/Teachers-day-5-NGOs-to-support.jpg');">
+      <div class="slide-caption">📚 Empowering Educators | Support shaping young minds</div>
+    </div>
+    <div class="slide" style="background-image: url('https://www.smilefoundationindia.org/wp-content/uploads/2024/07/NGO-for-Education.jpg');">
+      <div class="slide-caption">🎓 Every Child Deserves Quality Education</div>
+    </div>
+    <div class="slide" style="background-image: url('https://i.pinimg.com/736x/44/be/bf/44bebf1e568c5adea2ec1250b82a44cf.jpg');">
+      <div class="slide-caption">🤝 Together We Learn | Building brighter futures</div>
+    </div>
+    <div class="slide" style="background-image: url('https://www.shutterstock.com/image-photo/indian-school-students-sitting-gruops-260nw-2668323179.jpg');">
+      <div class="slide-caption">🌟 Inspiring Young Leaders | Education for every dream</div>
+    </div>
+    <div class="dots-container" id="carouselDots"></div>
+  </div>
+</div>
+
+<main>
+  <!-- Home Section -->
+  <section id="home">
+    <div class="container">
+      <div class="hero">
+        <h1>The Best Teachers Never Retire. They Just Find New Students</h1>
+        <p>To create a world where no teacher ever truly retires - and no student misses the chance to learn from a lifetime of experience.</p>
+        <div class="btn-group">
+          <a href="#contact" class="btn">Get in touch</a>
+          <a href="#about" class="btn btn-outline">Discover our story</a>
+        </div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon">👩‍🏫</div><h3>For Teachers</h3><p>Retired teachers return to the classroom online, sharing wisdom and experience.</p></div>
+        <div class="feature-card"><div class="feature-icon">📖</div><h3>For Students</h3><p>Personal attention from teachers who have taught generations.</p></div>
+        <div class="feature-card"><div class="feature-icon">👪</div><h3>For Parents</h3><p>Decades of experience, calm & trustworthy guidance.</p></div>
+        <div class="feature-card"><div class="feature-icon">🌍</div><h3>For Everyone</h3><p>A bridge between generations - purpose & guidance.</p></div>
+      </div>
+      <div style="text-align: center; margin-top: 2rem;"><p style="font-size: 1.2rem; font-weight: 600; color: #1f6e8c;">✨ Wisdom Class - Learn from Experience, not just Books ✨</p></div>
+    </div>
+  </section>
+
+  <!-- Study Section for 8th to 10th Students -->
+  <section id="study">
+    <div class="container">
+      <h2 class="section-title">Study with Wisdom</h2>
+      <p style="font-size: 1.1rem; color: #4a627a; margin-bottom: 1.5rem;">Choose your class and start learning from experienced retired teachers. Get personalized guidance for CBSE, ICSE, and State Board curriculum.</p>
+      
+      <div class="study-cards">
+        <a href="study.html?class=8" class="study-card">
+          <div class="study-number">VIII</div>
+          <h3>Class 8</h3>
+          <p>Foundation concepts • Science • Maths • Social • English</p>
+        </a>
+        <a href="study.html?class=9" class="study-card">
+          <div class="study-number">IX</div>
+          <h3>Class 9</h3>
+          <p>Core subjects • Problem solving • Exam preparation</p>
+        </a>
+        <a href="study.html?class=10" class="study-card">
+          <div class="study-number">X</div>
+          <h3>Class 10</h3>
+          <p>Board exam ready • Revision • Doubt clearing • Previous papers</p>
+        </a>
+      </div>
+      
+      <div style="background: #eef5f7; border-radius: 1.5rem; padding: 1.5rem; margin-top: 1.5rem; text-align: center;">
+        <p style="font-weight: 600;">🌟 Limited seats per batch! Connect with retired teachers who have 20+ years of experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Career Section -->
+  <section id="career">
+    <div class="container">
+      <h2 class="section-title">Join Our Mission</h2>
+      <div class="career-intro">
+        <p>✨ Passionate about education? Join us to build a world where experience never retires. We're looking for dedicated retired teachers.</p>
+        <p style="margin-top: 0.8rem;"><strong>Open roles:</strong> Full-time, Part-time, Remote-friendly opportunities.</p>
+      </div>
+      <div class="job-list">
+        <div class="job-card"><div class="job-title"><span>Senior Education Coordinator</span><span class="job-badge">Full-time | Remote</span></div><p>Work with retired teachers to onboard them onto our platform.</p><a href="apply.html" class="apply-btn">Apply now →</a></div>
+        <div class="job-card"><div class="job-title"><span>Technology Lead (EdTech)</span><span class="job-badge">Full-time | Hybrid</span></div><p>Lead development of our online classroom platform.</p><a href="apply.html" class="apply-btn">Apply now →</a></div>
+        <div class="job-card"><div class="job-title"><span>Community Outreach Manager</span><span class="job-badge">Full-time | Remote</span></div><p>Connect with schools, parents, and teacher communities.</p><a href="apply.html" class="apply-btn">Apply now →</a></div>
+        <div class="job-card"><div class="job-title"><span>Student Success Mentor</span><span class="job-badge">Part-time | Remote</span></div><p>Guide students through their learning journey.</p><a href="apply.html" class="apply-btn">Apply now →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Wisdom Class</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p style="font-size: 1.2rem; margin-bottom: 1rem;"><strong>Bridging Generations Through the Power of Education</strong></p>
+          <p>Wisdom Class connects retired teachers with students who need patient, knowledgeable mentors. Our platform gives experienced educators a new sense of purpose while providing learners with guidance rooted in decades of wisdom.</p>
+          <p style="margin-top: 1rem;">🎯 <strong>Our mission:</strong> No teacher ever stops inspiring, and no student misses the chance to learn from true masters of their craft.</p>
+        </div>
+      </div>
+      <div style="margin-top: 2rem; background: #eef2f5; border-radius: 1.5rem; padding: 1.5rem;"><p>🏆 "Real-life guidance that schools don't teach."</p></div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-sub">Have questions? Want to enroll or join as a teacher? Reach out — we'd love to hear from you.</p>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3>📍 Get in touch</h3>
+          <p>📧 wisdomclass@gmail.com</p>
+          <p>📞 +91 98765 43210</p>
+          <p>🏢 #42, Knowledge Park, Nagpur - 440001</p>
+          <p>⏰ Mon-Sat, 9AM – 7PM (IST)</p>
+        </div>
+        <div class="contact-form">
+          <form id="contactForm">
+            <input type="text" id="contactName" placeholder="Full name *" required>
+            <input type="email" id="contactEmail" placeholder="Email *" required>
+            <input type="text" id="contactSubject" placeholder="Subject">
+            <textarea id="contactMessage" rows="4" placeholder="Your message *" required></textarea>
+            <button type="submit" class="btn" style="width:100%">Send message →</button>
+            <p id="contactFeedback" style="margin-top:0.8rem; font-size:0.85rem;"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Wisdom Class — Learn from Experience, not just Books. All rights reserved.</p>
+    <p style="margin-top: 0.5rem;">📍 Nagpur | Maharastra </p>
+  </div>
+</footer>
+
+<script>
+  // Slideshow
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('carouselDots');
+  let currentIndex = 0, slideInterval;
+  function createDots() {
+    dotsContainer.innerHTML = '';
+    slides.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.classList.add('dot');
+      if (i === currentIndex) dot.classList.add('active-dot');
+      dot.addEventListener('click', () => { clearInterval(slideInterval); goToSlide(i); startAutoSlide(); });
+      dotsContainer.appendChild(dot);
+    });
+  }
+  function updateDots() { document.querySelectorAll('.dot').forEach((d, i) => i === currentIndex ? d.classList.add('active-dot') : d.classList.remove('active-dot')); }
+  function goToSlide(i) { slides.forEach(s => s.classList.remove('active')); currentIndex = i; slides[currentIndex].classList.add('active'); updateDots(); }
+  function nextSlide() { goToSlide((currentIndex + 1) % slides.length); }
+  function startAutoSlide() { if (slideInterval) clearInterval(slideInterval); slideInterval = setInterval(nextSlide, 4000); }
+  if (slides.length) { slides[0].classList.add('active'); createDots(); startAutoSlide(); }
+  document.querySelector('.slideshow-container')?.addEventListener('mouseenter', () => clearInterval(slideInterval));
+  document.querySelector('.slideshow-container')?.addEventListener('mouseleave', startAutoSlide);
+
+  // Active nav
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-link');
+  function updateActive() {
+    let current = '';
+    const scrollPos = window.scrollY + 120;
+    sections.forEach(s => { if (scrollPos >= s.offsetTop && scrollPos < s.offsetTop + s.clientHeight) current = s.id; });
+    navLinks.forEach(link => { link.classList.remove('active'); if (link.getAttribute('href').substring(1) === current) link.classList.add('active'); });
+  }
+  window.addEventListener('scroll', updateActive);
+  window.addEventListener('load', updateActive);
+
+  // Contact form
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const msg = document.getElementById('contactMessage').value.trim();
+    const fb = document.getElementById('contactFeedback');
+    if (!name || !email || !msg) { fb.style.color='#c0392b'; fb.innerText='❌ All fields required'; return; }
+    if (!email.includes('@')) { fb.style.color='#c0392b'; fb.innerText='❌ Valid email required'; return; }
+    fb.style.color='#2c9c7c'; fb.innerText=`✨ Thank you ${name}! We'll respond within 24h.`;
+    this.reset();
+    setTimeout(() => fb.innerText='', 5000);
+  });
+
+ 
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const id = this.getAttribute('href');
+      if (id === "#" || id === "") return;
+      const el = document.querySelector(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); history.pushState(null, null, id); setTimeout(updateActive, 300); }
+    });
+  });
+</script>
+
+<script>
+// Universal Data Storage System - All forms save to one JSON file
+// Initialize storage if not exists
+if (!localStorage.getItem('wisdom_class_data')) {
+  const initialData = {
+    submissions: [],
+    lastUpdated: new Date().toISOString()
+  };
+  localStorage.setItem('wisdom_class_data', JSON.stringify(initialData));
+}
+
+// Function to save any form data
+function saveFormData(formData) {
+  // Get existing data
+  let allData = JSON.parse(localStorage.getItem('wisdom_class_data'));
+  
+  // Add new submission with timestamp
+  const newSubmission = {
+    id: Date.now(),
+    timestamp: new Date().toISOString(),
+    ...formData
+  };
+  
+  allData.submissions.push(newSubmission);
+  allData.lastUpdated = new Date().toISOString();
+  
+  // Save back to localStorage
+  localStorage.setItem('wisdom_class_data', JSON.stringify(allData, null, 2));
+  
+  return allData.submissions.length;
+}
+
+// Function to export all data as JSON file
+function exportAllData() {
+  const allData = localStorage.getItem('wisdom_class_data');
+  if (!allData) return;
+  
+  const blob = new Blob([allData], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `wisdom_class_all_data_${Date.now()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  
+  alert('✅ All data exported successfully! Check your downloads folder.');
+}
+
+// Function to show statistics
+function showStats() {
+  const allData = JSON.parse(localStorage.getItem('wisdom_class_data'));
+  if (allData && allData.submissions) {
+    alert(`📊 Total Submissions: ${allData.submissions.length}\n📅 Last Updated: ${new Date(allData.lastUpdated).toLocaleString()}`);
+  }
+}
+
+// Contact Form Handler
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Collect form data
+    const formData = {
+      formType: 'Contact Form',
+      name: document.getElementById('contactName')?.value || '',
+      email: document.getElementById('contactEmail')?.value || '',
+      subject: document.getElementById('contactSubject')?.value || '',
+      message: document.getElementById('contactMessage')?.value || ''
+    };
+    
+    // Save data
+    const total = saveFormData(formData);
+    
+    // Show success message with stats
+    const feedback = document.getElementById('contactFeedback');
+    if (feedback) {
+      feedback.style.color = '#27ae60';
+      feedback.innerHTML = `✅ Message saved! Total submissions: ${total}. Click "Export All Data" to download.`;
+      contactForm.reset();
+      setTimeout(() => { 
+        if (feedback.innerHTML.includes('✅')) {
+          feedback.innerHTML = '';
+        }
+      }, 5000);
+    }
+    
+    // Update export button if exists
+    updateExportButton();
+  });
+}
+
+// Add Export Button to Contact Form
+function addExportButton(containerId) {
+  const container = document.getElementById(containerId);
+  if (container && !document.getElementById('exportAllBtn')) {
+    const btnContainer = document.createElement('div');
+    btnContainer.style.marginTop = '20px';
+    btnContainer.style.display = 'flex';
+    btnContainer.style.gap = '10px';
+    btnContainer.style.flexWrap = 'wrap';
+    
+    const exportBtn = document.createElement('button');
+    exportBtn.id = 'exportAllBtn';
+    exportBtn.textContent = '📥 Export All Data (JSON)';
+    exportBtn.style.background = 'linear-gradient(135deg, #1f6e8c, #0e556e)';
+    exportBtn.style.color = 'white';
+    exportBtn.style.padding = '10px 20px';
+    exportBtn.style.border = 'none';
+    exportBtn.style.borderRadius = '8px';
+    exportBtn.style.cursor = 'pointer';
+    exportBtn.style.fontWeight = '600';
+    exportBtn.onclick = exportAllData;
+    
+    const statsBtn = document.createElement('button');
+    statsBtn.textContent = '📊 View Stats';
+    statsBtn.style.background = '#eef2f5';
+    statsBtn.style.color = '#1f6e8c';
+    statsBtn.style.padding = '10px 20px';
+    statsBtn.style.border = 'none';
+    statsBtn.style.borderRadius = '8px';
+    statsBtn.style.cursor = 'pointer';
+    statsBtn.style.fontWeight = '600';
+    statsBtn.onclick = showStats;
+    
+    btnContainer.appendChild(exportBtn);
+    btnContainer.appendChild(statsBtn);
+    container.appendChild(btnContainer);
+  }
+}
+
+// Update button if already exists
+function updateExportButton() {
+  const allData = JSON.parse(localStorage.getItem('wisdom_class_data'));
+  const exportBtn = document.getElementById('exportAllBtn');
+  if (exportBtn && allData) {
+    exportBtn.textContent = `📥 Export All Data (${allData.submissions.length} submissions)`;
+  }
+}
+
+// Add export button to contact section
+setTimeout(() => {
+  addExportButton('contactFeedback');
+  const contactWrapper = document.querySelector('.contact-wrapper');
+  if (contactWrapper && !document.getElementById('exportAllBtn')) {
+    addExportButton(contactWrapper.id || 'contact');
+  }
+}, 100);
+</script>
+
+
+</body>
+</html>

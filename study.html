@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Study with Wisdom | Interactive Learning with Video Lectures</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fbfd;
+      color: #1a2c3e;
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    .navbar {
+      background-color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.8rem 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo-img {
+      height: 65px;
+      width: auto;
+      max-height: 65px;
+      transition: transform 0.2s;
+    }
+    .logo-img:hover {
+      transform: scale(1.02);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2c3e4e;
+      transition: 0.2s;
+      font-size: 1rem;
+      padding: 0.5rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: #1f6e8c;
+      border-bottom-color: #ff9f4a;
+    }
+
+    .back-home {
+      background: linear-gradient(135deg, #1f6e8c, #0e556e);
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+    .back-home:hover {
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 1.2rem;
+      }
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(135deg, #1f6e8c, #0e556e);
+      color: white;
+      padding: 2.5rem;
+      border-radius: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .hero-section h1 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+    .hero-section p {
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+
+    /* Class Selector Tabs */
+    .class-tabs {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+    .class-tab {
+      padding: 0.8rem 2rem;
+      background: white;
+      border: 2px solid #e2ecf0;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: #2c3e4e;
+    }
+    .class-tab.active {
+      background: linear-gradient(135deg, #1f6e8c, #0e556e);
+      color: white;
+      border-color: #1f6e8c;
+    }
+    .class-tab:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Subject Grid */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .subject-card {
+      background: white;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s;
+      cursor: pointer;
+      border: 1px solid #e2ecf0;
+    }
+    .subject-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+    }
+    .subject-header {
+      background: linear-gradient(135deg, #eef5f7, #ffffff);
+      padding: 1.2rem;
+      border-bottom: 3px solid #ff9f4a;
+    }
+    .subject-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .subject-header h3 {
+      font-size: 1.4rem;
+      color: #1f6e8c;
+    }
+    .subject-preview {
+      padding: 1.2rem;
+      color: #5a7a8c;
+      font-size: 0.9rem;
+    }
+    .watch-btn {
+      display: block;
+      background: #1f6e8c;
+      color: white;
+      text-align: center;
+      padding: 0.8rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+      border-top: 1px solid #e2ecf0;
+    }
+    .watch-btn:hover {
+      background: #0e556e;
+    }
+
+    /* Video Player Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 1.5rem;
+      max-width: 1000px;
+      width: 95%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .modal-header {
+      padding: 1rem 1.5rem;
+      background: #1f6e8c;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 1.5rem 1.5rem 0 0;
+    }
+    .modal-header h3 {
+      font-size: 1.3rem;
+    }
+    .close-modal {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .close-modal:hover {
+      transform: scale(1.1);
+    }
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      background: #000;
+    }
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .lecture-list {
+      padding: 1.5rem;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .lecture-item {
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      background: #f8fbfd;
+      border-radius: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .lecture-item:hover {
+      background: #eef2f5;
+      transform: translateX(5px);
+    }
+    .lecture-item.active {
+      background: #e1f0f5;
+      border-left: 4px solid #ff9f4a;
+    }
+    .lecture-icon {
+      font-size: 1.2rem;
+      color: #1f6e8c;
+    }
+    .lecture-info {
+      flex: 1;
+    }
+    .lecture-title {
+      font-weight: 600;
+      color: #2c3e4e;
+    }
+    .lecture-duration {
+      font-size: 0.75rem;
+      color: #8aaec0;
+    }
+
+    /* Feedback Section */
+    .feedback-section {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+    .feedback-section h2 {
+      color: #1f6e8c;
+      margin-bottom: 1rem;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1.5px solid #e2ecf0;
+      border-radius: 1rem;
+      font-family: inherit;
+    }
+    .submit-btn {
+      background: linear-gradient(135deg, #1f6e8c, #0e556e);
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: #0b2a36;
+      color: #cbdde6;
+      padding: 2rem 0;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #cbdde6;
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      color: #ff9f4a;
+    }
+
+    @media (max-width: 768px) {
+      .hero-section h1 { font-size: 1.5rem; }
+      .subject-grid { grid-template-columns: 1fr; }
+      .modal-content { width: 98%; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <a href="index.html">
+        <img src="Wisdom_logo.png" alt="Wisdom Class Logo" class="logo-img" onerror="this.src='https://placehold.co/250x65?text=WISDOM+CLASS&bg=1f6e8c&white';">
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="study.html" style="border-bottom-color: #ff9f4a;">Study</a></li>
+      <li><a href="index.html#career">Career</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <a href="index.html" class="back-home">← Back to Home</a>
+  </div>
+</nav>
+
+<div class="container">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <h1>📚 Learn with Wisdom Class Video Lectures</h1>
+    <p>Watch expert teachers explain concepts | Anytime, anywhere learning | CBSE & State Board aligned</p>
+  </div>
+
+  <!-- Class Selector Tabs -->
+  <div class="class-tabs">
+    <div class="class-tab active" data-class="8">Class 8</div>
+    <div class="class-tab" data-class="9">Class 9</div>
+    <div class="class-tab" data-class="10">Class 10</div>
+  </div>
+
+  <!-- Subject Grids - Dynamically populated -->
+  <div id="subjectGrid" class="subject-grid"></div>
+
+  <!-- Feedback Section -->
+  <div class="feedback-section">
+    <h2>📝 Need Help? Share Your Feedback</h2>
+    <form id="feedbackForm">
+      <div class="form-group">
+        <input type="text" id="studentName" placeholder="Your Name" required>
+      </div>
+      <div class="form-group">
+        <input type="email" id="studentEmail" placeholder="Your Email" required>
+      </div>
+      <div class="form-group">
+        <select id="studentClass">
+          <option value="">Select Class</option>
+          <option value="8">Class 8</option>
+          <option value="9">Class 9</option>
+          <option value="10">Class 10</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <textarea id="feedbackMsg" rows="3" placeholder="Share your feedback or ask a question about any topic..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Submit Feedback</button>
+      <p id="feedbackResponse" style="margin-top: 1rem; font-size: 0.9rem;"></p>
+    </form>
+  </div>
+</div>
+
+<!-- Video Modal -->
+<div id="videoModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modalTitle">Video Lectures</h3>
+      <button class="close-modal" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="video-container">
+      <iframe id="videoFrame" 
+              src="" 
+              frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+              allowfullscreen>
+      </iframe>
+    </div>
+    <div class="lecture-list" id="lectureList"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="study.html">Study</a>
+      <a href="index.html#career">Career</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="apply.html">Apply as Teacher</a>
+    </div>
+    <p>© 2025 Wisdom Class — Learn from Experience, not just Books. All rights reserved.</p>
+    <p style="margin-top: 0.5rem;">📍 Bengaluru | Mumbai | Delhi | Chennai | 📧 hello@wisdomclass.org</p>
+  </div>
+</footer>
+
+<script>
+// ==================== VIDEO LECTURES DATABASE ====================
+const videoLectures = {
+  8: {
+    Mathematics: {
+      title: "Class 8 Mathematics",
+      videos: [
+        { title: "Rational Numbers - Complete Chapter", url: "https://www.youtube.com/embed/9_Ak4tgnAt4", duration: "42:15" },
+        { title: "Linear Equations in One Variable", url: "https://www.youtube.com/embed/SDzy5eZpKVU", duration: "38:45" },
+        { title: "Understanding Quadrilaterals", url: "https://www.youtube.com/embed/ifhd8wNORNQ", duration: "35:20" },
+        { title: "Data Handling - Introduction", url: "https://www.youtube.com/embed/KqlFNzBMevg", duration: "32:10" },
+        { title: "Square and Square Roots", url: "https://www.youtube.com/embed/s4LZkbQWtHw", duration: "40:30" }
+      ]
+    },
+    Science: {
+      title: "Class 8 Science",
+      videos: [
+        { title: "Crop Production and Management", url: "https://www.youtube.com/embed/s4LZkbQWtHw", duration: "44:20" },
+        { title: "Microorganisms: Friend and Foe", url: "https://www.youtube.com/embed/YIjScnIcZgE", duration: "38:45" },
+        { title: "Force and Pressure", url: "https://www.youtube.com/embed/g1kMb7DTIuM", duration: "41:30" },
+        { title: "Friction - Complete Chapter", url: "https://www.youtube.com/embed/v80neRqgK3o", duration: "36:15" },
+        { title: "Sound - Full Explanation", url: "https://www.youtube.com/embed/IDajPn0ypiU", duration: "43:50" }
+      ]
+    },
+    "Social Science": {
+      title: "Class 8 Social Science",
+      videos: [
+        { title: "How, When and Where - History", url: "https://www.youtube.com/embed/gq-KVRNj2Ww", duration: "39:20" },
+        { title: "Resources - Geography", url: "https://www.youtube.com/embed/0hP_cYlHc_Q", duration: "32:45" },
+        { title: "The Indian Constitution", url: "https://www.youtube.com/embed/5C2Y6VY8mYw", duration: "41:10" },
+        { title: "Agriculture - Full Chapter", url: "https://www.youtube.com/embed/JFJh5Y0nKps", duration: "44:30" }
+      ]
+    },
+    English: {
+      title: "Class 8 English Grammar",
+      videos: [
+        { title: "Tenses - Complete Guide", url: "https://www.youtube.com/embed/H3rQk8Mqj2s", duration: "48:15" },
+        { title: "Active and Passive Voice", url: "https://www.youtube.com/embed/f6qjZ4Wv4aE", duration: "35:20" },
+        { title: "Direct and Indirect Speech", url: "https://www.youtube.com/embed/M_UfqO9DJLg", duration: "42:30" },
+        { title: "Essay Writing Skills", url: "https://www.youtube.com/embed/2w7qHl9c-7k", duration: "33:45" }
+      ]
+    }
+  },
+  9: {
+    Mathematics: {
+      title: "Class 9 Mathematics",
+      videos: [
+        { title: "Number Systems - Complete", url: "https://www.youtube.com/embed/vq_PnKk2Wbg", duration: "52:30" },
+        { title: "Polynomials - Full Chapter", url: "https://www.youtube.com/embed/4p9lH1M8rQM", duration: "48:15" },
+        { title: "Coordinate Geometry", url: "https://www.youtube.com/embed/GzVv5BfZ3fE", duration: "38:40" },
+        { title: "Lines and Angles", url: "https://www.youtube.com/embed/G8VVJj8YI4c", duration: "44:20" },
+        { title: "Triangles - Complete", url: "https://www.youtube.com/embed/8NqKZ5eQY8M", duration: "51:10" }
+      ]
+    },
+    Science: {
+      title: "Class 9 Science",
+      videos: [
+        { title: "Matter in Our Surroundings", url: "https://www.youtube.com/embed/7I8RZP9Z_vE", duration: "42:15" },
+        { title: "Is Matter Around Us Pure", url: "https://www.youtube.com/embed/5cVtRn0N8Zw", duration: "46:30" },
+        { title: "Atoms and Molecules", url: "https://www.youtube.com/embed/ul5tJ6zBngM", duration: "49:20" },
+        { title: "Motion - Full Chapter", url: "https://www.youtube.com/embed/7h1MQv4wKNo", duration: "53:45" },
+        { title: "Force and Laws of Motion", url: "https://www.youtube.com/embed/4T5e3b3TbBk", duration: "47:10" }
+      ]
+    },
+    "Social Science": {
+      title: "Class 9 Social Science",
+      videos: [
+        { title: "The French Revolution", url: "https://www.youtube.com/embed/ttdqN8BZpTk", duration: "44:30" },
+        { title: "India - Size and Location", url: "https://www.youtube.com/embed/RWwPJfK4hP4", duration: "35:20" },
+        { title: "What is Democracy?", url: "https://www.youtube.com/embed/1I7TkCX--KA", duration: "38:45" },
+        { title: "Poverty as a Challenge", url: "https://www.youtube.com/embed/XMhJpFQsbZs", duration: "41:15" }
+      ]
+    }
+  },
+  10: {
+    Mathematics: {
+      title: "Class 10 Mathematics (Board Focus)",
+      videos: [
+        { title: "Real Numbers - Full Chapter", url: "https://www.youtube.com/embed/8NqKZ5eQY8M", duration: "48:30" },
+        { title: "Polynomials - Complete", url: "https://www.youtube.com/embed/4p9lH1M8rQM", duration: "45:20" },
+        { title: "Pair of Linear Equations", url: "https://www.youtube.com/embed/2EwO2_HGw9U", duration: "52:15" },
+        { title: "Quadratic Equations", url: "https://www.youtube.com/embed/hvJgP3pRsBc", duration: "49:40" },
+        { title: "Trigonometry - Introduction", url: "https://www.youtube.com/embed/HgW8oHVX4co", duration: "55:10" },
+        { title: "Circles - Complete", url: "https://www.youtube.com/embed/8NqKZ5eQY8M", duration: "43:25" }
+      ]
+    },
+    Science: {
+      title: "Class 10 Science (Board Exam Ready)",
+      videos: [
+        { title: "Chemical Reactions & Equations", url: "https://www.youtube.com/embed/5cVtRn0N8Zw", duration: "47:30" },
+        { title: "Acids, Bases and Salts", url: "https://www.youtube.com/embed/7I8RZP9Z_vE", duration: "44:15" },
+        { title: "Life Processes - Nutrition", url: "https://www.youtube.com/embed/ul5tJ6zBngM", duration: "58:20" },
+        { title: "Electricity - Full Chapter", url: "https://www.youtube.com/embed/7h1MQv4wKNo", duration: "51:45" },
+        { title: "Magnetic Effects of Current", url: "https://www.youtube.com/embed/4T5e3b3TbBk", duration: "49:10" },
+        { title: "Our Environment", url: "https://www.youtube.com/embed/3_XFJO1W6Kk", duration: "38:25" }
+      ]
+    },
+    "Social Science": {
+      title: "Class 10 Social Science",
+      videos: [
+        { title: "Nationalism in India", url: "https://www.youtube.com/embed/ttdqN8BZpTk", duration: "46:30" },
+        { title: "Resources and Development", url: "https://www.youtube.com/embed/RWwPJfK4hP4", duration: "42:15" },
+        { title: "Power Sharing", url: "https://www.youtube.com/embed/1I7TkCX--KA", duration: "39:20" },
+        { title: "Globalization and Indian Economy", url: "https://www.youtube.com/embed/XMhJpFQsbZs", duration: "44:50" }
+      ]
+    },
+    English: {
+      title: "Class 10 English",
+      videos: [
+        { title: "Letter Writing - Formal & Informal", url: "https://www.youtube.com/embed/2w7qHl9c-7k", duration: "41:30" },
+        { title: "Tenses & Modals", url: "https://www.youtube.com/embed/H3rQk8Mqj2s", duration: "48:15" },
+        { title: "Report Writing", url: "https://www.youtube.com/embed/M_UfqO9DJLg", duration: "35:45" },
+        { title: "Reading Comprehension Tips", url: "https://www.youtube.com/embed/f6qjZ4Wv4aE", duration: "33:20" }
+      ]
+    }
+  }
+};
+
+let currentClass = 8;
+let currentSubject = null;
+let currentVideoIndex = 0;
+
+// Render Subject Grid
+function renderSubjects() {
+  const grid = document.getElementById('subjectGrid');
+  const subjects = videoLectures[currentClass];
+  
+  if (!subjects) return;
+  
+  grid.innerHTML = '';
+  for (const [subject, data] of Object.entries(subjects)) {
+    const card = document.createElement('div');
+    card.className = 'subject-card';
+    card.onclick = () => openVideoModal(subject);
+    
+    const icons = {
+      Mathematics: '📐',
+      Science: '🔬',
+      'Social Science': '🌍',
+      English: '📖'
+    };
+    
+    card.innerHTML = `
+      <div class="subject-header">
+        <div class="subject-icon">${icons[subject] || '📚'}</div>
+        <h3>${subject}</h3>
+      </div>
+      <div class="subject-preview">
+        ${data.videos.length} video lectures • ${Math.floor(data.videos.length * 40 / 60)}+ hours of content
+      </div>
+      <div class="watch-btn">🎬 Watch Now →</div>
+    `;
+    grid.appendChild(card);
+  }
+}
+
+// Open Video Modal
+function openVideoModal(subject) {
+  currentSubject = subject;
+  currentVideoIndex = 0;
+  const subjectData = videoLectures[currentClass][subject];
+  
+  if (!subjectData || !subjectData.videos || subjectData.videos.length === 0) {
+    alert('Sorry, no videos available for this subject yet. Coming soon!');
+    return;
+  }
+  
+  document.getElementById('modalTitle').innerHTML = `${subjectData.title} (Class ${currentClass})`;
+  const videoUrl = subjectData.videos[0].url;
+  document.getElementById('videoFrame').src = videoUrl;
+  
+  const lectureList = document.getElementById('lectureList');
+  lectureList.innerHTML = subjectData.videos.map((video, idx) => `
+    <div class="lecture-item ${idx === 0 ? 'active' : ''}" onclick="playVideo(${idx})">
+      <div class="lecture-icon">🎥</div>
+      <div class="lecture-info">
+        <div class="lecture-title">${video.title}</div>
+        <div class="lecture-duration">⏱️ ${video.duration}</div>
+      </div>
+    </div>
+  `).join('');
+  
+  document.getElementById('videoModal').classList.add('active');
+}
+
+// Play selected video
+function playVideo(index) {
+  currentVideoIndex = index;
+  const subjectData = videoLectures[currentClass][currentSubject];
+  if (subjectData && subjectData.videos[index]) {
+    document.getElementById('videoFrame').src = subjectData.videos[index].url;
+  }
+  
+  const items = document.querySelectorAll('.lecture-item');
+  items.forEach((item, i) => {
+    if (i === index) item.classList.add('active');
+    else item.classList.remove('active');
+  });
+}
+
+// Close Modal
+function closeModal() {
+  document.getElementById('videoModal').classList.remove('active');
+  document.getElementById('videoFrame').src = '';
+}
+
+// Tab switching
+const tabs = document.querySelectorAll('.class-tab');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentClass = parseInt(tab.dataset.class);
+    renderSubjects();
+  });
+});
+
+// Close modal on outside click
+window.onclick = function(event) {
+  const modal = document.getElementById('videoModal');
+  if (event.target === modal) {
+    closeModal();
+  }
+};
+
+// Escape key to close modal
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeModal();
+  }
+});
+
+// Initialize
+renderSubjects();
+
+// ==================== DATA STORAGE SYSTEM ====================
+// Initialize storage if not exists
+if (!localStorage.getItem('wisdom_class_data')) {
+  const initialData = {
+    submissions: [],
+    lastUpdated: new Date().toISOString()
+  };
+  localStorage.setItem('wisdom_class_data', JSON.stringify(initialData));
+}
+
+// Function to save form data
+function saveFormData(formData) {
+  const allData = JSON.parse(localStorage.getItem('wisdom_class_data'));
+  const newSubmission = {
+    id: Date.now(),
+    timestamp: new Date().toISOString(),
+    ...formData
+  };
+  allData.submissions.push(newSubmission);
+  allData.lastUpdated = new Date().toISOString();
+  localStorage.setItem('wisdom_class_data', JSON.stringify(allData, null, 2));
+  return allData.submissions.length;
+}
+
+// Function to export all data
+function exportAllData() {
+  const allData = localStorage.getItem('wisdom_class_data');
+  if (!allData) return;
+  const blob = new Blob([allData], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `wisdom_class_all_data_${Date.now()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  alert('✅ All feedback exported! Check your downloads folder.');
+}
+
+// Study Feedback Form Handler (using const to avoid redeclaration)
+const studyFeedbackForm = document.getElementById('feedbackForm');
+if (studyFeedbackForm) {
+  studyFeedbackForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = {
+      formType: 'Study Feedback',
+      name: document.getElementById('studentName')?.value || '',
+      email: document.getElementById('studentEmail')?.value || '',
+      class: document.getElementById('studentClass')?.value || '',
+      message: document.getElementById('feedbackMsg')?.value || ''
+    };
+    
+    const total = saveFormData(formData);
+    
+    const response = document.getElementById('feedbackResponse');
+    if (response) {
+      response.style.color = '#27ae60';
+      response.innerHTML = `✅ Feedback saved! Total submissions: ${total}. Click "Export All Data" to download.`;
+      studyFeedbackForm.reset();
+      setTimeout(() => { response.innerHTML = ''; }, 5000);
+    }
+    
+    updateExportButton();
+  });
+}
+
+// Add Export Button
+function addExportButtonToStudy() {
+  const feedbackSection = document.querySelector('.feedback-section');
+  if (feedbackSection && !document.getElementById('exportAllBtn')) {
+    const exportBtn = document.createElement('button');
+    exportBtn.id = 'exportAllBtn';
+    exportBtn.textContent = '📥 Export All Data (JSON)';
+    exportBtn.style.background = 'linear-gradient(135deg, #1f6e8c, #0e556e)';
+    exportBtn.style.color = 'white';
+    exportBtn.style.padding = '12px 24px';
+    exportBtn.style.border = 'none';
+    exportBtn.style.borderRadius = '8px';
+    exportBtn.style.cursor = 'pointer';
+    exportBtn.style.fontWeight = '600';
+    exportBtn.style.marginTop = '20px';
+    exportBtn.style.width = '100%';
+    exportBtn.onclick = exportAllData;
+    feedbackSection.appendChild(exportBtn);
+  }
+}
+
+function updateExportButton() {
+  const allData = JSON.parse(localStorage.getItem('wisdom_class_data'));
+  const exportBtn = document.getElementById('exportAllBtn');
+  if (exportBtn && allData) {
+    exportBtn.textContent = `📥 Export All Data (${allData.submissions.length} submissions)`;
+  }
+}
+
+setTimeout(() => {
+  addExportButtonToStudy();
+  updateExportButton();
+}, 100);
+</script>
+
+</body>
+</html>
